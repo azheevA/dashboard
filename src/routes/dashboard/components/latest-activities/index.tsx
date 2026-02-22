@@ -1,3 +1,4 @@
+"use client";
 import { useList } from "@refinedev/core";
 import type { GetFieldsFromList } from "@refinedev/nestjs-query";
 
@@ -9,7 +10,7 @@ import { CustomAvatar, Text } from "@/components";
 import type {
   DashboardLatestActivitiesAuditsQuery,
   DashboardLatestActivitiesDealsQuery,
-} from "@graphql/types";
+} from "@/graphql/types";
 
 import {
   DASHBOARD_LATEST_ACTIVITIES_AUDITS_QUERY,
@@ -21,34 +22,16 @@ type Props = { limit?: number };
 export const DashboardLatestActivities = ({ limit = 5 }: Props) => {
   const {
     result: audit,
-
     query: { isLoading: isLoadingAudit, isError, error },
   } = useList<GetFieldsFromList<DashboardLatestActivitiesAuditsQuery>>({
     resource: "audits",
-    pagination: {
-      pageSize: limit,
-    },
-    sorters: [
-      {
-        field: "createdAt",
-        order: "desc",
-      },
-    ],
+    pagination: { pageSize: limit },
+    sorters: [{ field: "createdAt", order: "desc" }],
     filters: [
-      {
-        field: "action",
-        operator: "in",
-        value: ["CREATE", "UPDATE"],
-      },
-      {
-        field: "targetEntity",
-        operator: "eq",
-        value: "Deal",
-      },
+      { field: "action", operator: "in", value: ["CREATE", "UPDATE"] },
+      { field: "targetEntity", operator: "eq", value: "Deal" },
     ],
-    meta: {
-      gqlQuery: DASHBOARD_LATEST_ACTIVITIES_AUDITS_QUERY,
-    },
+    meta: { gqlQuery: DASHBOARD_LATEST_ACTIVITIES_AUDITS_QUERY },
   });
 
   const dealIds = audit?.data?.map((audit) => audit.targetId);
@@ -59,17 +42,13 @@ export const DashboardLatestActivities = ({ limit = 5 }: Props) => {
   } = useList<GetFieldsFromList<DashboardLatestActivitiesDealsQuery>>({
     resource: "deals",
     queryOptions: { enabled: !!dealIds?.length },
-    pagination: {
-      mode: "off",
-    },
+    pagination: { mode: "off" },
     filters: [{ field: "id", operator: "in", value: dealIds }],
-    meta: {
-      gqlQuery: DASHBOARD_LATEST_ACTIVITIES_DEALS_QUERY,
-    },
+    meta: { gqlQuery: DASHBOARD_LATEST_ACTIVITIES_DEALS_QUERY },
   });
 
   if (isError) {
-    console.error("Error fetching latest activities", error);
+    console.error("Ошибка при получении последних действий", error);
     return null;
   }
 
@@ -77,18 +56,13 @@ export const DashboardLatestActivities = ({ limit = 5 }: Props) => {
 
   return (
     <Card
-      styles={{ header: { padding: "16px" }, body: { padding: "0 1rem" } }}
+      headStyle={{ padding: "16px" }}
+      bodyStyle={{ padding: "0 1rem" }}
       title={
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <UnorderedListOutlined />
           <Text size="sm" style={{ marginLeft: ".5rem" }}>
-            Latest activities
+            Последние действия
           </Text>
         </div>
       }
@@ -99,50 +73,36 @@ export const DashboardLatestActivities = ({ limit = 5 }: Props) => {
           dataSource={Array.from({ length: limit }).map((_, index) => ({
             id: index,
           }))}
-          renderItem={(_item, index) => {
-            return (
-              <List.Item key={index}>
-                <List.Item.Meta
-                  avatar={
-                    <AntdSkeleton.Avatar
-                      active
-                      size={48}
-                      shape="square"
-                      style={{
-                        borderRadius: "4px",
-                      }}
-                    />
-                  }
-                  title={
-                    <AntdSkeleton.Button
-                      active
-                      style={{
-                        height: "16px",
-                      }}
-                    />
-                  }
-                  description={
-                    <AntdSkeleton.Button
-                      active
-                      style={{
-                        width: "300px",
-                        height: "16px",
-                      }}
-                    />
-                  }
-                />
-              </List.Item>
-            );
-          }}
+          renderItem={(_item, index) => (
+            <List.Item key={index}>
+              <List.Item.Meta
+                avatar={
+                  <AntdSkeleton.Avatar
+                    active
+                    size={48}
+                    shape="square"
+                    style={{ borderRadius: 4 }}
+                  />
+                }
+                title={<AntdSkeleton.Button active style={{ height: 16 }} />}
+                description={
+                  <AntdSkeleton.Button
+                    active
+                    style={{ width: 300, height: 16 }}
+                  />
+                }
+              />
+            </List.Item>
+          )}
         />
       ) : (
         <List
           itemLayout="horizontal"
           dataSource={audit?.data || []}
           renderItem={(item) => {
-            const deal =
-              deals?.data.find((deal) => deal.id === `${item.targetId}`) ||
-              undefined;
+            const deal = deals?.data.find(
+              (deal) => deal.id === `${item.targetId}`,
+            );
 
             return (
               <List.Item>
@@ -160,12 +120,14 @@ export const DashboardLatestActivities = ({ limit = 5 }: Props) => {
                     <Space size={4}>
                       <Text strong>{item.user?.name}</Text>
                       <Text>
-                        {item.action === "CREATE" ? "created" : "moved"}
+                        {item.action === "CREATE" ? "создал" : "переместил"}
                       </Text>
                       <Text strong>{deal?.title}</Text>
-                      <Text>deal</Text>
-                      <Text>{item.action === "CREATE" ? "in" : "to"}</Text>
-                      <Text strong>{deal?.stage?.title || "Unassigned"}.</Text>
+                      <Text>сделку</Text>
+                      <Text>{item.action === "CREATE" ? "в" : "в"}</Text>
+                      <Text strong>
+                        {deal?.stage?.title || "Не назначено"}.
+                      </Text>
                     </Space>
                   }
                 />

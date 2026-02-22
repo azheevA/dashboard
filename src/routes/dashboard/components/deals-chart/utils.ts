@@ -1,11 +1,8 @@
 import type { GetFieldsFromList } from "@refinedev/nestjs-query";
-
 import dayjs from "dayjs";
-
 import type { DashboardDealsChartQuery } from "@graphql/types";
 
 type DealStage = GetFieldsFromList<DashboardDealsChartQuery>;
-
 type DealAggregate = DealStage["dealsAggregate"][0];
 
 interface MappedDealData {
@@ -42,12 +39,10 @@ export const mapDealsData = (
   dealStages: DealStage[] = [],
 ): MappedDealData[] => {
   const won = dealStages.find((stage) => stage.title === "WON");
-
-  const wonDeals = mapDeals(won?.dealsAggregate, "Won");
+  const wonDeals = mapDeals(won?.dealsAggregate, "Выигранные");
 
   const lost = dealStages.find((stage) => stage.title === "LOST");
-
-  const lostDeals = mapDeals(lost?.dealsAggregate, "Lost");
+  const lostDeals = mapDeals(lost?.dealsAggregate, "Проигранные");
 
   return [...wonDeals, ...lostDeals].sort((a, b) => a.timeUnix - b.timeUnix);
 };

@@ -64,9 +64,6 @@ export const CompanyListPage = ({ children }: React.PropsWithChildren) => {
           return (
             <CreateButton
               onClick={() => {
-                // modal is a opening from the url (/companies/new)
-                // to open modal we need to navigate to the create page (/companies/new)
-                // we are using `go` function because we want to keep the query params
                 go({
                   to: {
                     resource: "companies",
@@ -88,19 +85,19 @@ export const CompanyListPage = ({ children }: React.PropsWithChildren) => {
             ...tableProps.pagination,
             pageSizeOptions: ["12", "24", "48", "96"],
             showTotal: (total) => (
-              <PaginationTotal total={total} entityName="companies" />
+              <PaginationTotal total={total} entityName="компаний" />
             ),
           }}
           rowKey="id"
         >
           <Table.Column<Company>
             dataIndex="name"
-            title="Company title"
+            title="Название компании"
             defaultFilteredValue={getDefaultFilter("id", filters)}
             filterIcon={<SearchOutlined />}
             filterDropdown={(props) => (
               <FilterDropdown {...props}>
-                <Input placeholder="Search Company" />
+                <Input placeholder="Поиск компании" />
               </FilterDropdown>
             )}
             render={(_, record) => {
@@ -124,7 +121,7 @@ export const CompanyListPage = ({ children }: React.PropsWithChildren) => {
           />
           <Table.Column<Company>
             dataIndex={"totalRevenue"}
-            title="Open deals amount"
+            title="Сумма открытых сделок"
             render={(_, company) => {
               return (
                 <Text>
@@ -136,11 +133,10 @@ export const CompanyListPage = ({ children }: React.PropsWithChildren) => {
           <Table.Column<Company>
             fixed="right"
             dataIndex="id"
-            title="Actions"
+            title="Действия"
             render={(value) => (
               <Space>
                 <EditButton hideText size="small" recordItemId={value} />
-
                 <DeleteButton hideText size="small" recordItemId={value} />
               </Space>
             )}

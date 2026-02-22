@@ -41,6 +41,7 @@ export const CompanyForm = () => {
       gqlMutation: UPDATE_COMPANY_MUTATION,
     },
   });
+
   const { avatarUrl, name } = queryResult?.data?.data || {};
 
   const { selectProps: selectPropsUsers, query: queryResultUsers } = useSelect<
@@ -73,8 +74,9 @@ export const CompanyForm = () => {
             marginBottom: "24px",
           }}
         />
+
         <Form.Item
-          label="Sales owner"
+          label="Ответственный менеджер"
           name="salesOwnerId"
           initialValue={formProps?.initialValues?.salesOwner?.id}
         >
@@ -93,10 +95,12 @@ export const CompanyForm = () => {
             }
           />
         </Form.Item>
-        <Form.Item label="Company size" name="companySize">
+
+        <Form.Item label="Размер компании" name="companySize">
           <Select options={companySizeOptions} />
         </Form.Item>
-        <Form.Item label="Total revenue" name="totalRevenue">
+
+        <Form.Item label="Общая выручка" name="totalRevenue">
           <InputNumber
             autoFocus
             addonBefore={"$"}
@@ -107,17 +111,21 @@ export const CompanyForm = () => {
             }
           />
         </Form.Item>
-        <Form.Item label="Industry" name="industry">
+
+        <Form.Item label="Отрасль" name="industry">
           <Select options={industryOptions} />
         </Form.Item>
-        <Form.Item label="Business type" name="businessType">
+
+        <Form.Item label="Тип бизнеса" name="businessType">
           <Select options={businessTypeOptions} />
         </Form.Item>
-        <Form.Item label="Country" name="country">
-          <Input placeholder="Country" />
+
+        <Form.Item label="Страна" name="country">
+          <Input placeholder="Страна" />
         </Form.Item>
-        <Form.Item label="Website" name="website">
-          <Input placeholder="Website" />
+
+        <Form.Item label="Сайт" name="website">
+          <Input placeholder="Сайт" />
         </Form.Item>
       </Form>
     </Edit>
@@ -128,73 +136,52 @@ const companySizeOptions: {
   label: string;
   value: CompanySize;
 }[] = [
-  {
-    label: "Enterprise",
-    value: "ENTERPRISE",
-  },
-  {
-    label: "Large",
-    value: "LARGE",
-  },
-  {
-    label: "Medium",
-    value: "MEDIUM",
-  },
-  {
-    label: "Small",
-    value: "SMALL",
-  },
+  { label: "Корпорация", value: "ENTERPRISE" },
+  { label: "Крупная", value: "LARGE" },
+  { label: "Средняя", value: "MEDIUM" },
+  { label: "Малый бизнес", value: "SMALL" },
 ];
 
 const industryOptions: {
   label: string;
   value: Industry;
 }[] = [
-  { label: "Aerospace", value: "AEROSPACE" },
-  { label: "Agriculture", value: "AGRICULTURE" },
-  { label: "Automotive", value: "AUTOMOTIVE" },
-  { label: "Chemicals", value: "CHEMICALS" },
-  { label: "Construction", value: "CONSTRUCTION" },
-  { label: "Defense", value: "DEFENSE" },
-  { label: "Education", value: "EDUCATION" },
-  { label: "Energy", value: "ENERGY" },
-  { label: "Financial Services", value: "FINANCIAL_SERVICES" },
-  { label: "Food and Beverage", value: "FOOD_AND_BEVERAGE" },
-  { label: "Government", value: "GOVERNMENT" },
-  { label: "Healthcare", value: "HEALTHCARE" },
-  { label: "Hospitality", value: "HOSPITALITY" },
-  { label: "Industrial Manufacturing", value: "INDUSTRIAL_MANUFACTURING" },
-  { label: "Insurance", value: "INSURANCE" },
-  { label: "Life Sciences", value: "LIFE_SCIENCES" },
-  { label: "Logistics", value: "LOGISTICS" },
-  { label: "Media", value: "MEDIA" },
-  { label: "Mining", value: "MINING" },
-  { label: "Nonprofit", value: "NONPROFIT" },
-  { label: "Other", value: "OTHER" },
-  { label: "Pharmaceuticals", value: "PHARMACEUTICALS" },
-  { label: "Professional Services", value: "PROFESSIONAL_SERVICES" },
-  { label: "Real Estate", value: "REAL_ESTATE" },
-  { label: "Retail", value: "RETAIL" },
-  { label: "Technology", value: "TECHNOLOGY" },
-  { label: "Telecommunications", value: "TELECOMMUNICATIONS" },
-  { label: "Transportation", value: "TRANSPORTATION" },
-  { label: "Utilities", value: "UTILITIES" },
+  { label: "Аэрокосмическая отрасль", value: "AEROSPACE" },
+  { label: "Сельское хозяйство", value: "AGRICULTURE" },
+  { label: "Автомобилестроение", value: "AUTOMOTIVE" },
+  { label: "Химическая промышленность", value: "CHEMICALS" },
+  { label: "Строительство", value: "CONSTRUCTION" },
+  { label: "Оборонная промышленность", value: "DEFENSE" },
+  { label: "Образование", value: "EDUCATION" },
+  { label: "Энергетика", value: "ENERGY" },
+  { label: "Финансовые услуги", value: "FINANCIAL_SERVICES" },
+  { label: "Пищевая промышленность", value: "FOOD_AND_BEVERAGE" },
+  { label: "Государственный сектор", value: "GOVERNMENT" },
+  { label: "Здравоохранение", value: "HEALTHCARE" },
+  { label: "Гостиничный бизнес", value: "HOSPITALITY" },
+  { label: "Промышленное производство", value: "INDUSTRIAL_MANUFACTURING" },
+  { label: "Страхование", value: "INSURANCE" },
+  { label: "Биотехнологии", value: "LIFE_SCIENCES" },
+  { label: "Логистика", value: "LOGISTICS" },
+  { label: "Медиа", value: "MEDIA" },
+  { label: "Горнодобывающая промышленность", value: "MINING" },
+  { label: "Некоммерческие организации", value: "NONPROFIT" },
+  { label: "Другое", value: "OTHER" },
+  { label: "Фармацевтика", value: "PHARMACEUTICALS" },
+  { label: "Профессиональные услуги", value: "PROFESSIONAL_SERVICES" },
+  { label: "Недвижимость", value: "REAL_ESTATE" },
+  { label: "Розничная торговля", value: "RETAIL" },
+  { label: "Технологии", value: "TECHNOLOGY" },
+  { label: "Телекоммуникации", value: "TELECOMMUNICATIONS" },
+  { label: "Транспорт", value: "TRANSPORTATION" },
+  { label: "Коммунальные услуги", value: "UTILITIES" },
 ];
 
 const businessTypeOptions: {
   label: string;
   value: BusinessType;
 }[] = [
-  {
-    label: "B2B",
-    value: "B2B",
-  },
-  {
-    label: "B2C",
-    value: "B2C",
-  },
-  {
-    label: "B2G",
-    value: "B2G",
-  },
+  { label: "B2B (бизнес для бизнеса)", value: "B2B" },
+  { label: "B2C (бизнес для клиентов)", value: "B2C" },
+  { label: "B2G (бизнес для государства)", value: "B2G" },
 ];

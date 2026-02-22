@@ -2,12 +2,8 @@ import type { AuthProvider } from "@refinedev/core";
 
 import { API_URL, dataProvider } from "./data";
 import { User } from "@graphql/schema.types";
-
-/**
- * For demo purposes and to make it easier to test the app, you can use the following credentials:
- */
 export const authCredentials = {
-  email: "michael.scott@dundermifflin.com",
+  email: "sazheev@gmail.com",
   password: "demodemo",
 };
 
@@ -68,32 +64,13 @@ export const authProvider: AuthProvider = {
     return { error };
   },
   check: async () => {
-    try {
-      await dataProvider.custom({
-        url: API_URL,
-        method: "post",
-        headers: {},
-        meta: {
-          rawQuery: `
-                    query Me {
-                        me {
-                          name
-                        }
-                      }
-                `,
-        },
-      });
+    const token = localStorage.getItem("access_token");
 
-      return {
-        authenticated: true,
-        redirectTo: "/",
-      };
-    } catch (error) {
-      return {
-        authenticated: false,
-        redirectTo: "/login",
-      };
+    if (!token) {
+      return { authenticated: false, redirectTo: "/login" };
     }
+
+    return { authenticated: true };
   },
   getIdentity: async () => {
     const accessToken = localStorage.getItem("access_token");
@@ -127,6 +104,40 @@ export const authProvider: AuthProvider = {
       return data.me;
     } catch (error) {
       return null;
+    }
+  },
+  register: async ({ email, password }) => {
+    try {
+      await dataProvider.custom({
+        url: API_URL,
+        method: "post",
+        meta: {
+          rawQuery: `
+          mutation Register($email: String!, $password: String!) {
+            register(registerInput: {
+              email: $email,
+              password: $password
+            }) {
+              id
+            }
+          }
+        `,
+          variables: { email, password },
+        },
+      });
+
+      return {
+        success: true,
+        redirectTo: "/login",
+      };
+    } catch (e) {
+      return {
+        success: false,
+        error: {
+          message: "Registration failed",
+          name: "RegistrationError",
+        },
+      };
     }
   },
 };

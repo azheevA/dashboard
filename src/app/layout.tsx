@@ -31,12 +31,10 @@ export default function RootLayout({
                 options={{
                   syncWithLocation: true,
                   warnWhenUnsavedChanges: true,
-                  liveMode: "auto",
+                  liveMode: "off",
                 }}
               >
                 <Layout>{children}</Layout>
-
-                <DevtoolsPanel />
               </Refine>
             </DevtoolsProvider>
           </AntdApp>

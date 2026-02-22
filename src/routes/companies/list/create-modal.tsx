@@ -1,3 +1,4 @@
+"use client";
 import { useModalForm, useSelect } from "@refinedev/antd";
 import { type HttpError, useGo } from "@refinedev/core";
 import type {
@@ -50,13 +51,10 @@ export const CompanyCreateModal = () => {
     GetFieldsFromList<UsersSelectQuery>
   >({
     resource: "users",
-
     meta: {
       gqlQuery: USERS_SELECT_QUERY,
     },
-
     optionLabel: "name",
-
     pagination: {
       mode: "server",
     },
@@ -68,24 +66,32 @@ export const CompanyCreateModal = () => {
       mask={true}
       forceRender
       onCancel={goToListPage}
-      title="Add new company"
+      title="Добавить новую компанию"
       width={512}
     >
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="Company name"
+          label="Название компании"
           name="name"
-          rules={[{ required: true }]}
+          rules={[
+            {
+              required: true,
+              message: "Пожалуйста, введите название компании",
+            },
+          ]}
         >
-          <Input placeholder="Please enter company name" />
+          <Input placeholder="Введите название компании" />
         </Form.Item>
+
         <Form.Item
-          label="Sales owner"
+          label="Ответственный менеджер"
           name="salesOwnerId"
-          rules={[{ required: true }]}
+          rules={[
+            { required: true, message: "Пожалуйста, выберите менеджера" },
+          ]}
         >
           <Select
-            placeholder="Please enter sales owner user"
+            placeholder="Выберите пользователя"
             {...selectProps}
             options={
               queryResult.data?.data?.map((user) => ({

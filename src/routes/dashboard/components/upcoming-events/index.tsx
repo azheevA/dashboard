@@ -17,15 +17,8 @@ export const CalendarUpcomingEvents = () => {
     query: { isLoading },
   } = useList<GetFieldsFromList<DashboardCalendarUpcomingEventsQuery>>({
     resource: "events",
-    pagination: {
-      pageSize: 5,
-    },
-    sorters: [
-      {
-        field: "startDate",
-        order: "asc",
-      },
-    ],
+    pagination: { pageSize: 5 },
+    sorters: [{ field: "startDate", order: "asc" }],
     filters: [
       {
         field: "startDate",
@@ -33,31 +26,18 @@ export const CalendarUpcomingEvents = () => {
         value: dayjs().format("YYYY-MM-DD"),
       },
     ],
-    meta: {
-      gqlQuery: DASHBOARD_CALENDAR_UPCOMING_EVENTS_QUERY,
-    },
+    meta: { gqlQuery: DASHBOARD_CALENDAR_UPCOMING_EVENTS_QUERY },
   });
 
   return (
     <Card
-      style={{
-        height: "100%",
-      }}
-      styles={{
-        header: { padding: "8px 16px" },
-        body: { padding: "0 1rem" },
-      }}
+      style={{ height: "100%" }}
+      styles={{ header: { padding: "8px 16px" }, body: { padding: "0 1rem" } }}
       title={
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <CalendarOutlined />
           <Text size="sm" style={{ marginLeft: ".7rem" }}>
-            Upcoming events
+            Предстоящие события
           </Text>
         </div>
       }
@@ -68,33 +48,22 @@ export const CalendarUpcomingEvents = () => {
           dataSource={Array.from({ length: 5 }).map((_, index) => ({
             id: index,
           }))}
-          renderItem={() => {
-            return (
-              <List.Item>
-                <List.Item.Meta
-                  avatar={<Badge color="transparent" />}
-                  title={
-                    <AntdSkeleton.Button
-                      active
-                      style={{
-                        height: "14px",
-                      }}
-                    />
-                  }
-                  description={
-                    <AntdSkeleton.Button
-                      active
-                      style={{
-                        width: "300px",
-                        marginTop: "8px",
-                        height: "16px",
-                      }}
-                    />
-                  }
-                />
-              </List.Item>
-            );
-          }}
+          renderItem={() => (
+            <List.Item>
+              <List.Item.Meta
+                avatar={<Badge color="transparent" />}
+                title={
+                  <AntdSkeleton.Button active style={{ height: "14px" }} />
+                }
+                description={
+                  <AntdSkeleton.Button
+                    active
+                    style={{ width: 300, marginTop: 8, height: 16 }}
+                  />
+                }
+              />
+            </List.Item>
+          )}
         />
       ) : (
         <List
@@ -102,11 +71,8 @@ export const CalendarUpcomingEvents = () => {
           dataSource={data?.data || []}
           renderItem={(item) => {
             const renderDate = () => {
-              const start = dayjs(item.startDate).format(
-                "MMM DD, YYYY - HH:mm",
-              );
-              const end = dayjs(item.endDate).format("MMM DD, YYYY - HH:mm");
-
+              const start = dayjs(item.startDate).format("DD MMM YYYY - HH:mm");
+              const end = dayjs(item.endDate).format("DD MMM YYYY - HH:mm");
               return `${start} - ${end}`;
             };
 
@@ -114,7 +80,7 @@ export const CalendarUpcomingEvents = () => {
               <List.Item>
                 <List.Item.Meta
                   avatar={<Badge color={item.color} />}
-                  title={<Text size="xs">{`${renderDate()}`}</Text>}
+                  title={<Text size="xs">{renderDate()}</Text>}
                   description={
                     <Text ellipsis={{ tooltip: true }} strong>
                       {item.title}
@@ -141,6 +107,6 @@ const NoEvent = () => (
       height: "220px",
     }}
   >
-    No Upcoming Event
+    Нет предстоящих событий
   </span>
 );

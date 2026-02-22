@@ -36,4 +36,11 @@ export const resources: IResourceItem[] = [
       icon: <ProjectOutlined />,
     },
   },
+  {
+    name: "registration",
+    list: "/registration",
+    meta: {
+      label: "Registration",
+    },
+  },
 ];

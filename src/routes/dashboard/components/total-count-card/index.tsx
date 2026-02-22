@@ -3,7 +3,6 @@ import React from "react";
 import { AuditOutlined, ShopOutlined, TeamOutlined } from "@ant-design/icons";
 import { Area, type AreaConfig } from "@ant-design/plots";
 import { Card, Skeleton } from "antd";
-
 import { Text } from "@/components";
 
 type Type = "companies" | "contacts" | "deals";
@@ -31,7 +30,7 @@ export const DashboardTotalCountCard = ({
     line: {
       color: primaryColor,
     },
-  }; //и тут
+  };
 
   return (
     <Card
@@ -52,12 +51,7 @@ export const DashboardTotalCountCard = ({
           {title}
         </Text>
       </div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-        }}
-      >
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
         <Text
           size="xxxl"
           strong
@@ -71,22 +65,12 @@ export const DashboardTotalCountCard = ({
           }}
         >
           {isLoading ? (
-            <Skeleton.Button
-              style={{
-                marginTop: "8px",
-                width: "74px",
-              }}
-            />
+            <Skeleton.Button style={{ marginTop: "8px", width: "74px" }} />
           ) : (
             totalCount
           )}
         </Text>
-        <Area
-          {...config}
-          style={{
-            width: "50%",
-          }}
-        />
+        <Area {...config} style={{ width: "50%" }} />
       </div>
     </Card>
   );
@@ -127,36 +111,16 @@ const variants: {
     secondaryColor: "#BAE0FF",
     icon: (
       <IconWrapper color="#E6F4FF">
-        <ShopOutlined
-          className="md"
-          style={{
-            color: "#1677FF",
-          }}
-        />
+        <ShopOutlined className="md" style={{ color: "#1677FF" }} />
       </IconWrapper>
     ),
-    title: "Number of companies",
+    title: "Количество компаний",
     data: [
-      {
-        index: "1",
-        value: 3500,
-      },
-      {
-        index: "2",
-        value: 2750,
-      },
-      {
-        index: "3",
-        value: 5000,
-      },
-      {
-        index: "4",
-        value: 4250,
-      },
-      {
-        index: "5",
-        value: 5000,
-      },
+      { index: "1", value: 3500 },
+      { index: "2", value: 2750 },
+      { index: "3", value: 5000 },
+      { index: "4", value: 4250 },
+      { index: "5", value: 5000 },
     ],
   },
   contacts: {
@@ -164,40 +128,17 @@ const variants: {
     secondaryColor: "#D9F7BE",
     icon: (
       <IconWrapper color="#F6FFED">
-        <TeamOutlined
-          className="md"
-          style={{
-            color: "#52C41A",
-          }}
-        />
+        <TeamOutlined className="md" style={{ color: "#52C41A" }} />
       </IconWrapper>
     ),
-    title: "Number of contacts",
+    title: "Количество контактов",
     data: [
-      {
-        index: "1",
-        value: 10000,
-      },
-      {
-        index: "2",
-        value: 19500,
-      },
-      {
-        index: "3",
-        value: 13000,
-      },
-      {
-        index: "4",
-        value: 17000,
-      },
-      {
-        index: "5",
-        value: 13000,
-      },
-      {
-        index: "6",
-        value: 20000,
-      },
+      { index: "1", value: 10000 },
+      { index: "2", value: 19500 },
+      { index: "3", value: 13000 },
+      { index: "4", value: 17000 },
+      { index: "5", value: 13000 },
+      { index: "6", value: 20000 },
     ],
   },
   deals: {
@@ -205,48 +146,19 @@ const variants: {
     secondaryColor: "#FFD8BF",
     icon: (
       <IconWrapper color="#FFF2E8">
-        <AuditOutlined
-          className="md"
-          style={{
-            color: "#FA541C",
-          }}
-        />
+        <AuditOutlined className="md" style={{ color: "#FA541C" }} />
       </IconWrapper>
     ),
-    title: "Total deals in pipeline",
+    title: "Сделки в воронке",
     data: [
-      {
-        index: "1",
-        value: 1000,
-      },
-      {
-        index: "2",
-        value: 1300,
-      },
-      {
-        index: "3",
-        value: 1200,
-      },
-      {
-        index: "4",
-        value: 2000,
-      },
-      {
-        index: "5",
-        value: 800,
-      },
-      {
-        index: "6",
-        value: 1700,
-      },
-      {
-        index: "7",
-        value: 1400,
-      },
-      {
-        index: "8",
-        value: 1800,
-      },
+      { index: "1", value: 1000 },
+      { index: "2", value: 1300 },
+      { index: "3", value: 1200 },
+      { index: "4", value: 2000 },
+      { index: "5", value: 800 },
+      { index: "6", value: 1700 },
+      { index: "7", value: 1400 },
+      { index: "8", value: 1800 },
     ],
   },
 };

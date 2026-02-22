@@ -44,11 +44,11 @@ export const DashboardDealsChart = () => {
 
     tooltip: {
       formatter: (datum: DealChartItem) => ({
-        name: datum.state,
-        value: `$${datum.value / 1000}k`,
+        name: datum.state === "WON" ? "Выигранные" : "Проигранные",
+        value: `${(datum.value / 1000).toLocaleString()} тыс.$`,
       }),
     },
-  }; // если будет что-то не так проверить тут
+  };
 
   return (
     <Card
@@ -67,7 +67,7 @@ export const DashboardDealsChart = () => {
         >
           <DollarOutlined />
           <Text size="sm" style={{ marginLeft: ".5rem" }}>
-            Deals
+            Сделки
           </Text>
         </div>
       }

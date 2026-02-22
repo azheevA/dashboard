@@ -75,12 +75,12 @@ export const CompanyContactsTable = () => {
       title={
         <Space size="middle">
           <TeamOutlined />
-          <Text>Contacts</Text>
+          <Text>Контакты</Text>
         </Space>
       }
       extra={
         <>
-          <Text className="tertiary">Total contacts: </Text>
+          <Text className="tertiary">Всего контактов: </Text>
           <Text strong>
             {tableProps?.pagination !== false && tableProps.pagination?.total}
           </Text>
@@ -93,7 +93,7 @@ export const CompanyContactsTable = () => {
         pagination={{ ...tableProps.pagination, showSizeChanger: false }}
       >
         <Table.Column<Contact>
-          title="Name"
+          title="Имя"
           dataIndex="name"
           render={(_, record) => (
             <Space>
@@ -104,22 +104,22 @@ export const CompanyContactsTable = () => {
           filterIcon={<SearchOutlined />}
           filterDropdown={(props) => (
             <FilterDropdown {...props}>
-              <Input placeholder="Search Name" />
+              <Input placeholder="Поиск по имени" />
             </FilterDropdown>
           )}
         />
         <Table.Column
-          title="Title"
+          title="Должность"
           dataIndex="jobTitle"
           filterIcon={<SearchOutlined />}
           filterDropdown={(props) => (
             <FilterDropdown {...props}>
-              <Input placeholder="Search Title" />
+              <Input placeholder="Поиск по должности" />
             </FilterDropdown>
           )}
         />
         <Table.Column<Contact>
-          title="Stage"
+          title="Этап"
           dataIndex="status"
           render={(_, record) => <ContactStatusTag status={record.status} />}
           filterDropdown={(props) => (
@@ -127,7 +127,7 @@ export const CompanyContactsTable = () => {
               <Select
                 style={{ width: "200px" }}
                 mode="multiple"
-                placeholder="Select Stage"
+                placeholder="Выберите этап"
                 options={statusOptions}
               />
             </FilterDropdown>
@@ -157,13 +157,13 @@ export const CompanyContactsTable = () => {
 };
 
 const statusOptions: { label: string; value: Contact["status"] }[] = [
-  { label: "New", value: "NEW" },
-  { label: "Qualified", value: "QUALIFIED" },
-  { label: "Unqualified", value: "UNQUALIFIED" },
-  { label: "Won", value: "WON" },
-  { label: "Negotiation", value: "NEGOTIATION" },
-  { label: "Lost", value: "LOST" },
-  { label: "Interested", value: "INTERESTED" },
-  { label: "Contacted", value: "CONTACTED" },
-  { label: "Churned", value: "CHURNED" },
+  { label: "Новый", value: "NEW" },
+  { label: "Квалифицирован", value: "QUALIFIED" },
+  { label: "Неквалифицирован", value: "UNQUALIFIED" },
+  { label: "Выигран", value: "WON" },
+  { label: "Переговоры", value: "NEGOTIATION" },
+  { label: "Проигран", value: "LOST" },
+  { label: "Заинтересован", value: "INTERESTED" },
+  { label: "Связались", value: "CONTACTED" },
+  { label: "Потерян", value: "CHURNED" },
 ];
