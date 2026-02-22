@@ -28,16 +28,6 @@ export const CompanyListPage = ({ children }: React.PropsWithChildren) => {
   const { tableProps, filters } = useTable<Company, HttpError, Company>({
     resource: "companies",
 
-    onSearch: (values) => {
-      return [
-        {
-          field: "name",
-          operator: "contains",
-          value: values.name,
-        },
-      ];
-    },
-
     sorters: {
       initial: [
         {

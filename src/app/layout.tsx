@@ -1,16 +1,12 @@
 "use client";
-
 import { RefineThemes, useNotificationProvider } from "@refinedev/antd";
 import { Refine } from "@refinedev/core";
 import routerProvider from "@refinedev/nextjs-router";
 import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
-
 import { App as AntdApp, ConfigProvider } from "antd";
 
 import { Layout } from "@/components";
 import { authProvider, dataProvider, liveProvider } from "@/providers";
-
-import "@ant-design/v5-patch-for-react-19";
 import "@refinedev/antd/dist/reset.css";
 import { resources } from "../config/resources";
 

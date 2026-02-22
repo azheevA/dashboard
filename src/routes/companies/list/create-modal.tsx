@@ -66,6 +66,7 @@ export const CompanyCreateModal = () => {
     <Modal
       {...modalProps}
       mask={true}
+      forceRender
       onCancel={goToListPage}
       title="Add new company"
       width={512}

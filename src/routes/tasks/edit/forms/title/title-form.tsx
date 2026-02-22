@@ -1,5 +1,5 @@
+"use client";
 import React from "react";
-
 import { useForm } from "@refinedev/antd";
 import { type HttpError, useInvalidate } from "@refinedev/core";
 import type { GetFields, GetVariables } from "@refinedev/nestjs-query";

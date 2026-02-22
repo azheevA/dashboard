@@ -1,3 +1,4 @@
+"use client";
 import { Edit, useForm, useSelect } from "@refinedev/antd";
 import type { HttpError } from "@refinedev/core";
 import type {

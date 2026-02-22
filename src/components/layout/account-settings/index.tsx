@@ -1,3 +1,4 @@
+"use client";
 import { SaveButton, useForm } from "@refinedev/antd";
 import type { HttpError } from "@refinedev/core";
 import type { GetFields, GetVariables } from "@refinedev/nestjs-query";
@@ -45,42 +46,41 @@ export const AccountSettings = ({ opened, setOpened, userId }: Props) => {
     setOpened(false);
   };
 
-  if (queryResult?.isLoading) {
-    return (
-      <Drawer
-        open={opened}
-        width={756}
-        styles={{
-          body: {
-            background: "#f5f5f5",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          },
-        }}
-      >
-        {queryResult?.isLoading ? (
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <Spin />
-          </div>
-        ) : (
-          <>
-            <Card>
-              <Form {...formProps} layout="vertical">
-                ...
-              </Form>
-              <SaveButton {...saveButtonProps} />
-            </Card>
-          </>
-        )}
-      </Drawer>
-    );
-  }
+  // if (queryResult?.isLoading) {
+  //   return (
+  //     <Drawer
+  //       open={opened}
+  //       width={756}
+  //       styles={{
+  //         body: {
+  //           background: "#f5f5f5",
+  //           display: "flex",
+  //           alignItems: "center",
+  //           justifyContent: "center",
+  //         },
+  //       }}
+  //     >
+  //       {queryResult?.isLoading ? (
+  //         <div style={{ display: "flex", justifyContent: "center" }}>
+  //           <Spin />
+  //         </div>
+  //       ) : (
+  //         <Card>
+  //           <Form {...formProps} layout="vertical">
+  //             ...
+  //           </Form>
+  //           <SaveButton {...saveButtonProps} />
+  //         </Card>
+  //       )}
+  //     </Drawer>
+  //   );
+  // }
 
   return (
     <Drawer
-      onClose={closeModal}
       open={opened}
+      onClose={closeModal}
+      destroyOnClose
       width={756}
       styles={{
         body: { background: "#f5f5f5", padding: 0 },
@@ -109,7 +109,11 @@ export const AccountSettings = ({ opened, setOpened, userId }: Props) => {
         }}
       >
         <Card>
-          <Form {...formProps} layout="vertical">
+          <Form
+            form={formProps.form}
+            onFinish={formProps.onFinish}
+            layout="vertical"
+          >
             <CustomAvatar
               shape="square"
               src={avatarUrl}

@@ -1,3 +1,4 @@
+"use client";
 import { useForm } from "@refinedev/antd";
 import type { HttpError } from "@refinedev/core";
 import type { GetFields, GetVariables } from "@refinedev/nestjs-query";
