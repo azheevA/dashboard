@@ -49,7 +49,7 @@ export const StageForm = ({ isLoading }: Props) => {
       {
         field: "title",
         operator: "in",
-        value: ["TODO", "IN PROGRESS", "IN REVIEW", "DONE"],
+        value: ["Задача", "В разработке", "В ревью", "Завершено"],
       },
     ],
 
@@ -99,16 +99,15 @@ export const StageForm = ({ isLoading }: Props) => {
                   value: null,
                 },
               ])}
-              bordered={false}
               showSearch={false}
-              placeholder="Select a stage"
+              placeholder="Выберите этап"
               onSearch={undefined}
               size="small"
             />
           </Form.Item>
         </Space>
         <Form.Item noStyle name="completed" valuePropName="checked">
-          <Checkbox>Mark as complete</Checkbox>
+          <Checkbox>Отметить как выполненное</Checkbox>
         </Form.Item>
       </Form>
     </div>

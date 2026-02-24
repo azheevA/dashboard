@@ -68,10 +68,10 @@ export const DueDateForm = ({ initialValues, cancelForm }: Props) => {
       </Form>
       <Space>
         <Button type="default" onClick={cancelForm}>
-          Cancel
+          Отмена
         </Button>
         <Button {...saveButtonProps} type="primary">
-          Save
+          Сохранить
         </Button>
       </Space>
     </div>

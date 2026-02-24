@@ -21,6 +21,12 @@ import {
 
 type Task = GetFieldsFromList<TasksQuery>;
 type TaskStage = GetFieldsFromList<TaskStagesQuery> & { tasks: Task[] };
+const stageTranslations: Record<string, string> = {
+  TODO: "Сделать",
+  "IN PROGRESS": "В процессе",
+  "IN REVIEW": "На проверке",
+  DONE: "Готово",
+};
 
 export const TasksListPage = ({ children }: React.PropsWithChildren) => {
   const go = useGo();
@@ -143,7 +149,7 @@ export const TasksListPage = ({ children }: React.PropsWithChildren) => {
         <KanbanBoard onDragEnd={handleOnDragEnd}>
           <KanbanColumn
             id={"unassigned"}
-            title={"unassigned"}
+            title={"не назначено"}
             count={taskStages?.unassignedStage?.length || 0}
             onAddClick={() => handleAddCard({ stageId: "unassigned" })}
           >
@@ -172,7 +178,7 @@ export const TasksListPage = ({ children }: React.PropsWithChildren) => {
               <KanbanColumn
                 key={column.id}
                 id={column.id}
-                title={column.title}
+                title={stageTranslations[column.title] ?? column.title}
                 count={column.tasks.length}
                 onAddClick={() => handleAddCard({ stageId: column.id })}
               >

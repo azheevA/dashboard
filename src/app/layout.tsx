@@ -2,7 +2,7 @@
 import { RefineThemes, useNotificationProvider } from "@refinedev/antd";
 import { Refine } from "@refinedev/core";
 import routerProvider from "@refinedev/nextjs-router";
-import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
+import { DevtoolsProvider } from "@refinedev/devtools";
 import { App as AntdApp, ConfigProvider } from "antd";
 
 import { Layout } from "@/components";

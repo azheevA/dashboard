@@ -11,7 +11,7 @@ export const resources: IResourceItem[] = [
     name: "dashboard",
     list: "/",
     meta: {
-      label: "Dashboard",
+      label: "Панель управления",
       icon: <DashboardOutlined />,
     },
   },
@@ -22,7 +22,7 @@ export const resources: IResourceItem[] = [
     create: "/companies/new",
     edit: "/companies/edit/:id",
     meta: {
-      label: "Companies",
+      label: "Компании",
       icon: <ShopOutlined />,
     },
   },
@@ -32,7 +32,7 @@ export const resources: IResourceItem[] = [
     create: "/tasks/new",
     edit: "/tasks/edit/:id",
     meta: {
-      label: "Tasks",
+      label: "Задачи",
       icon: <ProjectOutlined />,
     },
   },
@@ -40,7 +40,7 @@ export const resources: IResourceItem[] = [
     name: "registration",
     list: "/registration",
     meta: {
-      label: "Registration",
+      label: "Регистрация",
     },
   },
 ];

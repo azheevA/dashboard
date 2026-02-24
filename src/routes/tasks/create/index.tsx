@@ -37,7 +37,7 @@ export const TasksCreatePage = () => {
     <Modal
       {...modalProps}
       onCancel={handleCancel}
-      title="Add new card"
+      title="Добавить новую карточку"
       width={512}
     >
       <Form {...formProps} layout="vertical" onFinish={handleFinish}>

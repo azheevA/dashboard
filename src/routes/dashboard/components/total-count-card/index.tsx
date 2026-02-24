@@ -149,7 +149,7 @@ const variants: {
         <AuditOutlined className="md" style={{ color: "#FA541C" }} />
       </IconWrapper>
     ),
-    title: "Сделки в воронке",
+    title: "Сделок в обороте",
     data: [
       { index: "1", value: 1000 },
       { index: "2", value: 1300 },

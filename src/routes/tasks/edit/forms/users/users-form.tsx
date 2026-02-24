@@ -75,7 +75,7 @@ export const UsersForm = ({ initialValues, cancelForm }: Props) => {
           <Select
             {...selectProps}
             className="kanban-users-form-select"
-            dropdownStyle={{ padding: "0px" }}
+            styles={{ popup: { root: { padding: 0 } } }}
             style={{ width: "100%" }}
             mode="multiple"
           />
@@ -83,10 +83,10 @@ export const UsersForm = ({ initialValues, cancelForm }: Props) => {
       </Form>
       <Space>
         <Button type="default" onClick={cancelForm}>
-          Cancel
+          Отмена
         </Button>
         <Button {...saveButtonProps} type="primary">
-          Save
+          Сохранить
         </Button>
       </Space>
     </div>

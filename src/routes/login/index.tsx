@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const LoginPage = () => {
   return (
-    <>
+    <div>
       <AuthPage
         type="login"
         registerLink={false}
@@ -16,9 +16,9 @@ export const LoginPage = () => {
           initialValues: authCredentials,
         }}
       />
-      <Link href="/registration">
+      <Link href="/registration" className="text-blue-500">
         <Button type="link">Don&apos;t have an account? Register</Button>
       </Link>
-    </>
+    </div>
   );
 };

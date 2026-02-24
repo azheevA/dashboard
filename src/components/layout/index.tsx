@@ -11,11 +11,11 @@ const ThemedLayout = dynamic(
 export const Layout = ({ children }: React.PropsWithChildren) => {
   return (
     <>
-      <GitHubBanner />
+      {/* <GitHubBanner /> */}
       <ThemedLayout
         Header={Header}
         Title={(titleProps) => {
-          return <ThemedTitle {...titleProps} text="Refine" />;
+          return <ThemedTitle {...titleProps} text="Ghost Raven" />;
         }}
       >
         {children}

@@ -43,7 +43,12 @@ export const DescriptionForm = ({ initialValues, cancelForm }: Props) => {
     <>
       <Form {...formProps} initialValues={initialValues}>
         <Form.Item noStyle name="description">
-          <MDEditor preview="edit" data-color-mode="light" height={250} />
+          <MDEditor
+            preview="edit"
+            data-color-mode="light"
+            height={250}
+            textareaProps={undefined}
+          />
         </Form.Item>
       </Form>
       <div
@@ -56,10 +61,10 @@ export const DescriptionForm = ({ initialValues, cancelForm }: Props) => {
       >
         <Space>
           <Button type="default" onClick={cancelForm}>
-            Cancel
+            Отмена
           </Button>
           <Button {...saveButtonProps} type="primary">
-            Save
+            Сохранить
           </Button>
         </Space>
       </div>
